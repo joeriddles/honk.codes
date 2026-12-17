@@ -184,7 +184,20 @@ task install &amp;&amp; open /Applications/honk.app</code></pre>
     </details>
     <details>
       <summary>Connect Claude Code</summary>
-      <p>Run <code>task mcp</code> from the honk repository directory.</p>
+      <p>Run this once in your terminal to add honk to Claude Code for all your projects.</p>
+      <div class="mac code">
+        <pre><code id="mcp-mac">claude mcp add --scope user honk -- \
+  /Applications/honk.app/Contents/MacOS/honk -mcp</code></pre>
+        <button class="btn small copy" type="button" data-copy="mcp-mac">Copy</button>
+      </div>
+      <div class="linux">
+        <p>Run it from the folder containing the <code>honk</code> executable.</p>
+        <div class="code">
+          <pre><code id="mcp-linux">claude mcp add --scope user honk -- "$PWD/honk" -mcp</code></pre>
+          <button class="btn small copy" type="button" data-copy="mcp-linux">Copy</button>
+        </div>
+      </div>
+      <p>In Claude Code, use <code>/mcp</code> to check the connection. Then ask “Which PRs need my review?”</p>
     </details>
   </div>
 </section>
