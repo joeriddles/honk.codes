@@ -97,6 +97,7 @@
   </div>
   <ul class="facts">
     <li><svg class="foot" aria-hidden="true"><use href="#foot"/></svg><span><b>It draws the graph.</b> See which PRs wait on which, from <code>go.mod</code>, submodules, PR text and stacks.</span></li>
+    <li><svg class="foot" aria-hidden="true"><use href="#foot"/></svg><span><b>Claude Code can ask it.</b> Ask what waits on you, and honk answers.</span></li>
     <li><svg class="foot" aria-hidden="true"><use href="#foot"/></svg><span><b>It talks only to GitHub.</b> It uses your <code>gh</code> login.</span></li>
     <li><svg class="foot" aria-hidden="true"><use href="#foot"/></svg><span><b>It updates itself.</b> It downloads each release in the background and checks its SHA-256.</span></li>
   </ul>
@@ -159,6 +160,7 @@ task install &amp;&amp; open /Applications/honk.app</code></pre>
     <pre><code id="xattr">xattr -dr com.apple.quarantine /Applications/honk.app</code></pre>
     <button class="btn small copy" type="button" data-copy="xattr">Copy</button>
   </div>
+  <p>To let Claude Code ask honk, run <code>task mcp</code>, then ask <i>“check on my open PRs”</i>.</p>
   <p>After that, honk updates itself. Click <b>Restart to update</b> in the menu, or quit honk to install at the next start. Turn it off in <b>Settings → Update automatically</b>.</p>
 </section>
 
