@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>honk: a goose in your menubar for pull requests</title>
-<meta name="description" content="honk is a macOS menubar app. A goose honks when a pull request waits on you, and peeps when your own PR needs you.">
+<title>honk — GitHub pull request alerts for macOS and Linux</title>
+<meta name="description" content="A desktop app for macOS and Linux that honks when someone requests a GitHub review and peeps when your own pull request needs attention.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://honk.codes/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://honk.codes/">
-<meta property="og:title" content="honk: a goose in your menubar">
-<meta property="og:description" content="A goose in your menubar that honks when a pull request waits on you.">
+<meta property="og:title" content="honk — GitHub PR reminders for macOS and Linux">
+<meta property="og:description" content="Your teammates hate asking you twice to review a PR. Get honked at by an angry goose instead.">
 <meta property="og:image" content="https://honk.codes/img/og.png">
 <meta property="og:image:alt" content="A cartoon goose on a pond beside the word honk">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="honk: a goose in your menubar">
-<meta name="twitter:description" content="A goose in your menubar that honks when a pull request waits on you.">
+<meta name="twitter:title" content="honk — GitHub PR reminders for macOS and Linux">
+<meta name="twitter:description" content="Your teammates hate asking you twice to review a PR. Get honked at by an angry goose instead.">
 <meta name="twitter:image" content="https://honk.codes/img/og.png">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -43,7 +43,6 @@
 <a class="skip" href="#main">Skip to the content</a>
 
 <header class="top">
-  <a class="brand" href="#top" aria-label="honk, back to the top"><img width="76" src="/img/type.svg" alt="honk"></a>
   <nav aria-label="Sections">
     <a href="#why">How it works</a>
     <a href="#menu">The menu</a>
@@ -56,12 +55,11 @@
 <main id="main">
 <section class="hero" id="top">
   <div class="hero-in">
-    <p class="kicker">macOS menu bar app</p>
     <h1><img class="word" id="word" src="/img/type.svg" alt="honk"></h1>
-    <p class="lead">A goose in your menu bar that honks when a pull request waits on you.</p>
+    <p class="lead">Your teammates hate asking you twice to review a PR. Get honked at by an angry goose instead.</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/joeriddles/honk/releases/latest"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v11m-5-5 5 5 5-5M2 13v3h14v-3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>Download for Mac</a>
-      <button class="btn" type="button" data-sound="honk"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M3 3Q3 1 5 2L16 8Q18 9 16 10L5 16Q3 17 3 15Z"/></svg> Play the honk</button>
+      <a class="btn primary" href="#start"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v11m-5-5 5 5 5-5M2 13v3h14v-3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>Get honk</a>
+      <button class="btn" type="button" data-sound="honk"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M3 3Q3 1 5 2L16 8Q18 9 16 10L5 16Q3 17 3 15Z"/></svg> Hear the honk</button>
     </div>
   </div>
   <div class="pond">
@@ -72,33 +70,35 @@
 </section>
 
 <section class="band" id="why">
-  <h2>Two sounds. One goose.</h2>
+  <h2>What was that noise?</h2>
   <div class="two">
     <article class="card honkcard">
-      <h3>It honks when you block someone</h3>
-      <p>A review request, a re-review or an @mention. Someone waits on you, so the goose is loud.</p>
-      <button class="btn small" type="button" data-sound="honk">Play the honk</button>
+      <img class="spot" src="/img/honk.webp" width="580" height="330" loading="lazy" alt="">
+      <h3>A honk for review requests</h3>
+      <p>Someone requested your review, asked you to take another look, or @mentioned you on a PR.</p>
+      <button class="btn small" type="button" data-sound="honk">Hear the honk</button>
     </article>
     <article class="card peepcard">
-      <h3>It peeps when your own PR needs you</h3>
-      <p>A conflict, red CI, requested changes, or ready to merge. The goose is a gosling here, and quieter.</p>
+      <img class="spot" src="/img/peep.webp" width="580" height="330" loading="lazy" alt="">
+      <h3>A peep for your own PRs</h3>
+      <p>A gosling peeps when CI fails, a merge conflict crops up, or a reviewer requests changes. It also peeps when your PR is ready to merge.</p>
       <button class="btn small" type="button" data-sound="gosling">Play the peep</button>
     </article>
   </div>
   <ul class="facts">
-    <li><svg class="foot" aria-hidden="true"><use href="#foot"/></svg><span><b>It draws the graph.</b> See which PRs wait on which, from <code>go.mod</code>, submodules, PR text and stacks.</span></li>
-    <li><svg class="foot" aria-hidden="true"><use href="#foot"/></svg><span><b>Claude Code can ask it.</b> Ask what waits on you, and honk answers.</span></li>
-    <li><svg class="foot" aria-hidden="true"><use href="#foot"/></svg><span><b>It talks only to GitHub.</b> It uses your <code>gh</code> login.</span></li>
-    <li><svg class="foot" aria-hidden="true"><use href="#foot"/></svg><span><b>It updates itself.</b> It downloads each release in the background and checks its SHA-256.</span></li>
+    <li><svg class="foot" aria-hidden="true"><use href="#foot"/></svg><span><b>Reminders.</b> Choose which days and hours you want reminders and how often they repeat.</span></li>
+    <li><svg class="foot" aria-hidden="true"><use href="#foot"/></svg><span><b>PR dependencies.</b> See which PRs need to merge before yours can go in.</span></li>
+    <li><svg class="foot" aria-hidden="true"><use href="#foot"/></svg><span><b>Claude Code.</b> Ask “Which PRs need my review?” without leaving your terminal.</span></li>
+    <li><svg class="foot" aria-hidden="true"><use href="#foot"/></svg><span><b>GitHub sign-in.</b> Already signed in with the GitHub CLI? You’re all set.</span></li>
+    <li><svg class="foot" aria-hidden="true"><use href="#foot"/></svg><span><b>Automatic updates on macOS.</b> Restart honk when you’re ready to update.</span></li>
   </ul>
 </section>
 
 <section class="pondband" id="menu">
   <div class="split">
     <div>
-      <h2>Your PRs, one click away</h2>
-      <p>Open the goose in the menubar to see what waits on you. <b>Open UI</b> shows your PRs in the browser. <b>Open Graph</b> shows how they depend on each other.</p>
-      <p class="fine">This example menu uses fictional pull requests.</p>
+      <h2>Which PR was it?</h2>
+      <p>Click the goose in your menu bar or system tray to see the PR title and why you got an alert. Choose <b>Open UI</b> for the full list in your browser or <b>Open Graph</b> to see what depends on what.</p>
     </div>
     <figure class="menu" aria-label="Mockup of the honk menu with made-up pull requests">
       <div class="bar" aria-hidden="true"><svg><use href="#goose"/></svg></div>
@@ -119,8 +119,8 @@
   </div>
 
   <div class="graphwrap">
-    <h3>The graph</h3>
-    <p>Arrows run from each dependency to the PR that waits on it.</p>
+    <h3>What needs to merge first?</h3>
+    <p>Here, #87 needs changes from both #85 and #412. Follow the arrows back one more step and you’ll see that #412 depends on #398.</p>
     <svg class="graph" viewBox="0 0 640 220" role="img" aria-label="A made-up graph. In acme/api, PR 398 points to PR 412. In acme/web, PR 85 points to PR 87, and PR 412 in acme/api points to PR 87.">
       <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" class="arrowfill"/></marker></defs>
       <rect class="box" x="10" y="20" width="250" height="180" rx="14"/><text class="blabel" x="28" y="46">acme/api</text>
@@ -137,29 +137,64 @@
 </section>
 
 <section class="band" id="start">
-  <h2>Install</h2>
-  <p>Download the <a href="https://github.com/joeriddles/honk/releases/latest">latest release</a>, or build it from source. The sounds live in Git LFS, so <code>go install</code> does not work.</p>
+    <img class="spot" src="/img/package.webp" width="400" height="380" loading="lazy" alt="">
+  <div class="setup">
+    <h2>Install honk</h2>
+    <fieldset class="platform">
+      <legend>Choose your operating system</legend>
+      <label><input type="radio" name="platform" value="mac" checked>macOS</label>
+      <label><input type="radio" name="platform" value="linux">Linux</label>
+    </fieldset>
+    <ol class="steps">
+      <li>Sign in with <code>gh auth login</code> if you haven’t already.</li>
+      <li class="mac"><a href="https://github.com/joeriddles/honk/releases/latest">Download the latest release</a> and open the DMG.</li>
+      <li class="mac">Drag <b>honk.app</b> to Applications and open it.</li>
+      <li class="linux">Install Go and Git LFS. You’ll need a system tray and either <code>paplay</code> or <code>aplay</code> for sound.</li>
+      <li class="linux">Build and run honk from your terminal.</li>
+    </ol>
+    <div class="linux">
+  <div class="code">
+    <pre><code id="linux">git lfs install
+git clone https://github.com/joeriddles/honk &amp;&amp; cd honk
+go build -o honk . &amp;&amp; ./honk</code></pre>
+    <button class="btn small copy" type="button" data-copy="linux">Copy</button>
+  </div>
+    </div>
+    <details class="mac">
+      <summary>What if macOS blocks honk?</summary>
+      <p>The release isn’t notarized. Only clear the quarantine flag if you trust the download.</p>
+  <div class="code">
+    <pre><code id="xattr">xattr -dr com.apple.quarantine /Applications/honk.app</code></pre>
+    <button class="btn small copy" type="button" data-copy="xattr">Copy</button>
+  </div>
+    </details>
+    <details class="mac">
+      <summary>Build from source on macOS</summary>
+      <p>The sound files live in Git LFS, so <code>go install</code> alone won’t work.</p>
   <div class="code">
     <pre><code id="build">brew install go-task git-lfs &amp;&amp; git lfs install
 git clone https://github.com/joeriddles/honk &amp;&amp; cd honk
 task install &amp;&amp; open /Applications/honk.app</code></pre>
     <button class="btn small copy" type="button" data-copy="build">Copy</button>
   </div>
-  <p>Apple does not notarize the release app. Clear its quarantine flag before you open it.</p>
-  <div class="code">
-    <pre><code id="xattr">xattr -dr com.apple.quarantine /Applications/honk.app</code></pre>
-    <button class="btn small copy" type="button" data-copy="xattr">Copy</button>
+    </details>
+    <details class="mac">
+      <summary>Manage automatic updates</summary>
+      <p>Choose <b>Restart to update</b> or wait until you next launch honk. To opt out, uncheck <b>Settings → Update automatically</b>.</p>
+    </details>
+    <details>
+      <summary>Connect Claude Code</summary>
+      <p>Run <code>task mcp</code> from the honk repository directory.</p>
+    </details>
   </div>
-  <p>To let Claude Code ask honk, run <code>task mcp</code>, then ask <i>“check on my open PRs”</i>.</p>
-  <p>After that, honk updates itself. Click <b>Restart to update</b> in the menu, or quit honk to install at the next start. Turn it off in <b>Settings → Update automatically</b>.</p>
 </section>
 
 <section class="pondband" id="phone">
   <div class="phone-in">
-    <p class="kicker">Coming soon</p>
-    <h2>Mobile Honk</h2>
-    <p>The honks and your PR list on your phone, as an app at <b>app.honk.codes</b> that pairs with your Mac. It is not released yet.</p>
-    <p class="fine">Today, honk runs on your Mac only.</p>
+    <img class="spot" src="/img/phone.webp" width="560" height="380" loading="lazy" alt="">
+    <p class="kicker">Planned</p>
+    <h2>honk on your phone</h2>
+    <p>We’re planning a companion app at <b>app.honk.codes</b> so you can check your PRs and get alerts on your phone.</p>
   </div>
 </section>
 </main>
@@ -167,7 +202,7 @@ task install &amp;&amp; open /Applications/honk.app</code></pre>
 <footer>
   <svg class="foot big" aria-hidden="true"><use href="#foot"/></svg>
   <p><a href="https://github.com/joeriddles/honk">Source on GitHub</a> · <a href="https://github.com/joeriddles/honk/releases/latest">Releases</a></p>
-  <p class="fine">The honk is a real Canada goose, from a public-domain US National Park Service <a href="https://commons.wikimedia.org/wiki/File:Branta_canadensis.ogg">recording</a>. The peep is a real gosling, from a CC0 Freesound <a href="https://freesound.org/people/ChunaawChika09/sounds/581153/">recording</a> by ChunaawChika09.</p>
+  <p class="fine">The Canada goose honk comes from a public-domain National Park Service <a href="https://commons.wikimedia.org/wiki/File:Branta_canadensis.ogg">recording</a>. The gosling peep comes from a CC0 Freesound <a href="https://freesound.org/people/ChunaawChika09/sounds/581153/">recording</a> by ChunaawChika09.</p>
   <p class="fine">This site sets no cookies and loads no third-party code.</p>
 </footer>
 <script src="/app.js" defer></script>
