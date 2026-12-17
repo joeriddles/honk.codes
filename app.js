@@ -16,9 +16,11 @@
     word.classList.remove('hit');
     void word.offsetWidth;
     word.classList.add('hit');
-    document.getElementById('goose').classList.toggle('flip');
+    count.classList.remove('hit');
+    void count.offsetWidth;
+    count.classList.add('hit');
   };
-  document.getElementById('goose').addEventListener('click', honk);
+  document.getElementById('mascot').addEventListener('click', honk);
   document.querySelectorAll('[data-sound]').forEach((b) =>
     b.addEventListener('click', () => (b.dataset.sound === 'honk' ? honk() : play(b.dataset.sound))));
   document.querySelectorAll('[data-copy]').forEach((b) =>
